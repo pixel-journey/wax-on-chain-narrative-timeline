@@ -19,3 +19,10 @@ export function spaced(events: readonly Beat[], minGapSec: number): { ok: false;
   }
   return { ok: true, count: events.length };
 }
+
+/** True when a two-event list is accepted and the second time is exactly first + minGap. Nothing is stored. */
+export function isExactGap(events: readonly Beat[], minGapSec: number): boolean {
+  const row = spaced(events, minGapSec);
+  if (!row.ok || events.length !== 2) return false;
+  return events[1].at === events[0].at + minGapSec;
+}
